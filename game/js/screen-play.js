@@ -1,7 +1,7 @@
 // Layar gameplay BUILD A WORD: grid 6x6 seret jalur, ubin Huruf Emas x2, kombo beruntun, HINT, SHUFFLE, timer, dan daftar kata ditemukan bergloss.
 var Play = null;
-var TILE_SIZE = 87;
-var TILE_STEP = 94.6;
+var TILE_SIZE = 79;
+var TILE_STEP = 87.4;
 function tilePos(idx) {
   return { x: cellCol(idx) * TILE_STEP, y: cellRow(idx) * TILE_STEP };
 }
@@ -99,7 +99,7 @@ function renderPlayScreen() {
     '</div>' +
     '<aside class="play-left card">' +
       '<div class="play-level"><div class="lvl-label">LEVEL</div><div class="lvl-num">' + Play.level + '</div><div class="lvl-zone">' + Play.cfg.zoneName + '</div></div>' +
-      '<div class="kata-progress"><div class="kata-label">KATA DITEMUKAN</div><div class="kata-count" id="kata-count">0/' + Play.cfg.target + '</div><div class="progress-track"><div class="progress-fill" id="kata-fill"></div></div></div>' +
+      '<div class="kata-progress"><div class="kata-label">TARGET KATA</div><div class="kata-count" id="kata-count">0/' + Play.cfg.target + '</div><div class="progress-track"><div class="progress-fill" id="kata-fill"></div></div></div>' +
       '<div class="found-title">KATA DITEMUKAN</div>' +
       '<div class="found-list" id="found-list"><span class="found-empty">Seret huruf untuk menemukan kata pertamamu!</span></div>' +
     '</aside>' +
@@ -108,7 +108,7 @@ function renderPlayScreen() {
       '<div class="golden-burst" id="golden-burst">★ HURUF EMAS ×2!</div>' +
       '<div class="play-message" id="play-message"></div>' +
       '<div class="board-wrap"><div class="board" id="board"></div>' +
-      '<svg class="path-svg" viewBox="0 0 560 560"><polyline class="path-line" id="path-line" points=""/></svg>' +
+      '<svg class="path-svg" viewBox="0 0 516 516"><polyline class="path-line" id="path-line" points=""/></svg>' +
       '<div id="fx-layer"></div></div>' +
     '</div>' +
     '<aside class="play-right card">' +
@@ -203,7 +203,7 @@ function boardIdxFromEvent(ev) {
   var board = document.getElementById("board");
   if (!board) return -1;
   var rect = board.getBoundingClientRect();
-  var scale = rect.width / 560;
+  var scale = rect.width / 516;
   var x = (ev.clientX - rect.left) / scale;
   var y = (ev.clientY - rect.top) / scale;
   var col = Math.floor(x / TILE_STEP);

@@ -29,7 +29,7 @@ function renderTitleScreen() {
       '<div class="game-title">BUILD<br><span class="word-tiles"><span class="title-tile tt-a">A</span><span class="title-tile tt-w">W</span><span class="title-tile tt-o">O</span><span class="title-tile tt-r">R</span><span class="title-tile tt-d">D</span></span></div>' +
       '<div class="title-subtitle">★ HURUF EMAS ×2 <span class="sub-white">— seret jalur, kejar ubin emas!</span></div>' +
     '</div>' +
-    '<div class="title-owl">' + owlSvg(210) + '</div>' +
+    '<div class="title-owl">' + owlSvg(150) + '</div>' +
     '<div class="title-play">' +
       '<button class="btn btn-green play-giant" id="btn-play">▶ PLAY</button>' +
       '<div class="title-side-btns">' +

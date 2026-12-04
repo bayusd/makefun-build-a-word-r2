@@ -72,8 +72,8 @@ function renderMapScreen() {
       '<div class="map-zone-label" style="left:36px;top:96px">MEADOW · 1–5</div>' +
       '<div class="map-zone-label" style="left:300px;top:96px">HUTAN BAMBU · 6–10</div>' +
       '<div class="map-zone-label" style="left:596px;top:96px">NGARAI PASIR · 11–15</div>' +
-      '<div class="map-zone-label" style="left:956px;top:96px">PUNCAK SALJU · 16–20</div>' +
-      '<div class="map-castle" style="left:1046px;top:18px">' + castleSvg(128) + '</div>' +
+      '<div class="map-zone-label" style="left:920px;top:112px">PUNCAK SALJU · 16–20</div>' +
+      '<div class="map-castle" style="left:1056px;top:4px">' + castleSvg(112) + '</div>' +
       nodes +
       '<div class="map-hint">Ketuk level terbuka untuk bermain — lewati <span class="gold">★ HURUF EMAS</span> untuk skor ×2!</div>' +
     '</div>';
