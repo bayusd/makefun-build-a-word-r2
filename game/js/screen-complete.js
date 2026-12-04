@@ -5,7 +5,12 @@ function spawnConfetti(container, count) {
     var piece = document.createElement("div");
     piece.className = "confetti";
     piece.style.background = colors[i % colors.length];
-    piece.style.left = Math.random() * 1240 + "px";
+    var px = Math.random() * 1260;
+    while ((px > 80 && px < 345) || (px > 945 && px < 1195)) {
+      px = Math.random() * 1260;
+    }
+    piece.style.left = px + "px";
+    piece.style.zIndex = "1";
     piece.style.top = "-24px";
     piece.style.animationDuration = 2.2 + Math.random() * 1.8 + "s";
     piece.style.animationDelay = Math.random() * 0.7 + "s";
