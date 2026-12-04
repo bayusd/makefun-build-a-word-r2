@@ -51,8 +51,10 @@ function renderMapScreen() {
     var stars = p.stars[n] || 0;
     var locked = n > p.unlocked;
     var isActive = n === p.unlocked && stars === 0;
-    var cls = "map-node" + (stars > 0 ? " done" : locked ? " locked" : isActive ? " active-node" : "");
-    var inner = locked ? lockSvg(28) : String(n);
+    var cls = "map-node" + (stars > 0 ? " done" : locked ? " locked" : isActive ? " active-node" : "") + (n === 20 ? " terminus" : "");
+    var inner = locked
+      ? '<span class="map-node-num">' + n + '</span><span class="map-node-lock">' + lockSvg(15) + "</span>"
+      : String(n);
     nodes += '<button class="' + cls + '" data-level="' + n + '" style="left:' + pos[0] + 'px;top:' + pos[1] + 'px" ' + (locked ? "disabled" : "") + '>' + inner + "</button>";
     if (stars > 0) nodes += '<div class="map-node-stars" style="left:' + pos[0] + 'px;top:' + (pos[1] + 30) + 'px">' + nodeStarsHtml(stars) + "</div>";
   }
@@ -72,8 +74,8 @@ function renderMapScreen() {
       '<div class="map-zone-label" style="left:36px;top:96px">MEADOW · 1–5</div>' +
       '<div class="map-zone-label" style="left:300px;top:96px">HUTAN BAMBU · 6–10</div>' +
       '<div class="map-zone-label" style="left:596px;top:96px">NGARAI PASIR · 11–15</div>' +
-      '<div class="map-zone-label" style="left:920px;top:112px">PUNCAK SALJU · 16–20</div>' +
-      '<div class="map-castle" style="left:1056px;top:4px">' + castleSvg(112) + '</div>' +
+      '<div class="map-zone-label" style="left:766px;top:48px">PUNCAK SALJU · 16–20</div>' +
+      '<div class="map-castle" style="left:1056px;top:38px">' + castleSvg(108) + '</div>' +
       nodes +
       '<div class="map-hint">Ketuk level terbuka untuk bermain — lewati <span class="gold">★ HURUF EMAS</span> untuk skor ×2!</div>' +
     '</div>';

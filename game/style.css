@@ -89,7 +89,12 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .map-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map-node { position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: #22304a; background: #fff8e7; border: 4px solid #d9c98f; box-shadow: 0 5px 0 rgba(0,0,0,.18), 0 8px 16px rgba(20,40,70,.2); z-index: 4; }
 .map-node.done { background: linear-gradient(180deg, #ffe066, #ffc21f); border-color: #d99a00; color: #7a4d00; }
-.map-node.locked { background: #cfd6e2; border-color: #9aa3b5; color: #5b6474; }
+.map-node.locked { background: #cfd6e2; border-color: #9aa3b5; color: #46506a; }
+.map-node-num { transform: translateY(-2px); }
+.map-node-lock { position: absolute; right: -4px; bottom: -4px; width: 23px; height: 23px; border-radius: 50%; background: #fff; border: 2px solid #9aa3b5; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(20,40,70,.25); }
+.map-node.terminus { width: 70px; height: 70px; margin: -35px 0 0 -35px; font-size: 28px; background: linear-gradient(180deg, #fff6da, #ffe9a8); border: 5px solid #d99a00; color: #7a4d00; box-shadow: 0 0 0 5px rgba(255,194,31,.55), 0 5px 0 rgba(0,0,0,.18), 0 10px 20px rgba(180,120,0,.35); z-index: 5; }
+.map-node.terminus .map-node-num { color: #7a4d00; }
+.map-node.terminus .map-node-lock { border-color: #d99a00; }
 .map-node.active-node { border-color: #12a594; background: #d9fff8; animation: nodePulse 1.1s ease-in-out infinite; }
 @keyframes nodePulse { 0%,100% { box-shadow: 0 0 0 0 rgba(47,212,196,.55), 0 5px 0 rgba(0,0,0,.18); transform: scale(1); } 50% { box-shadow: 0 0 0 16px rgba(47,212,196,0), 0 5px 0 rgba(0,0,0,.18); transform: scale(1.09); } }
 .map-node-stars { position: absolute; left: 50%; transform: translateX(-50%); top: 64px; font-size: 17px; letter-spacing: 2px; color: #f5a623; text-shadow: 0 1px 0 #fff, 0 2px 4px rgba(20,40,70,.25); white-space: nowrap; z-index: 4; }
@@ -150,7 +155,7 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .word-banner.shake .word-banner-pill { animation: shakeX .4s ease; border-color: #ff6b6b; background: #fff1f1; }
 .word-banner.flash-ok .word-banner-pill { border-color: #2fb84f; background: #eafff1; }
 @keyframes shakeX { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-12px); } 40% { transform: translateX(11px); } 60% { transform: translateX(-8px); } 80% { transform: translateX(6px); } }
-.golden-burst { position: absolute; left: 50%; transform: translateX(-50%); top: 66px; z-index: 10; background: linear-gradient(180deg, #ffe066, #ffc21f); color: #7a4d00; font-size: 21px; font-weight: 900; padding: 6px 20px; border-radius: 999px; border: 3px solid #d99a00; box-shadow: 0 10px 24px rgba(180,120,0,.4); opacity: 0; pointer-events: none; white-space: nowrap; }
+.golden-burst { position: absolute; left: 50%; transform: translateX(-50%); top: 66px; z-index: 10; background: linear-gradient(180deg, #ffe066, #ffc21f); color: #7a4d00; font-size: 17px; font-weight: 900; padding: 4px 16px; border-radius: 999px; border: 3px solid #d99a00; box-shadow: 0 10px 24px rgba(180,120,0,.4); opacity: 0; pointer-events: none; white-space: nowrap; }
 .golden-burst.show { animation: burstPop 1.6s ease forwards; }
 @keyframes burstPop { 0% { opacity: 0; transform: translateX(-50%) scale(.6); } 14% { opacity: 1; transform: translateX(-50%) scale(1.12); } 24% { transform: translateX(-50%) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) scale(1.02) translateY(-8px); } }
 .score-pop { position: absolute; z-index: 9; font-size: 30px; font-weight: 900; color: #2fb84f; text-shadow: 0 2px 0 #fff, 0 4px 10px rgba(20,40,70,.3); pointer-events: none; animation: scoreFloat 1.1s ease forwards; }
@@ -159,11 +164,12 @@ button { font-family: inherit; cursor: pointer; border: none; }
 .play-message { position: absolute; left: 50%; transform: translateX(-50%); top: 508px; z-index: 7; font-size: 19px; font-weight: 900; color: #22304a; background: rgba(255,255,255,.92); padding: 6px 18px; border-radius: 999px; box-shadow: 0 6px 14px rgba(20,40,70,.18); opacity: 0; transition: opacity .15s ease; white-space: nowrap; pointer-events: none; }
 .play-message.show { opacity: 1; }
 .play-message.bad { color: #c92a2a; }
-.board-wrap { position: absolute; left: 50%; transform: translateX(-50%); top: 68px; width: 544px; height: 544px; background: #fffdf4; border-radius: 26px; box-shadow: 0 14px 34px rgba(20,40,70,.22); border: 3px solid rgba(34,48,74,.07); }
+.board-wrap { position: absolute; left: 50%; transform: translateX(-50%) scale(.955); transform-origin: 50% 0; top: 92px; width: 544px; height: 544px; background: #fffdf4; border-radius: 26px; box-shadow: 0 14px 34px rgba(20,40,70,.22); border: 3px solid rgba(34,48,74,.07); }
 .board { position: absolute; inset: 14px; }
 .tile { position: absolute; width: 79px; height: 79px; border-radius: 15px; background: #fff8e7; border: 3px solid #eadfbc; box-shadow: 0 4px 0 #ddd0a4, 0 6px 12px rgba(20,40,70,.12); display: flex; align-items: center; justify-content: center; font-size: 41px; font-weight: 900; color: #22304a; cursor: pointer; touch-action: none; transition: transform .1s ease, background .12s ease, border-color .12s ease; }
 .tile.in-path { background: linear-gradient(180deg, #3fe0cf, #12b5a5); border-color: #0e9384; color: #fff; transform: scale(1.09); box-shadow: 0 5px 0 #0e9384, 0 0 22px rgba(47,212,196,.65); z-index: 3; }
-.tile.path-head { background: linear-gradient(180deg, #ffe066, #ffb03a); border-color: #d98a00; color: #5c3a00; transform: scale(1.14); }
+.tile.path-head { background: linear-gradient(180deg, #4ade80, #16a34a); border: 4px solid #14532d; color: #fff; transform: scale(1.16); box-shadow: 0 0 0 4px rgba(34,197,94,.5), 0 5px 0 #14532d, 0 0 26px rgba(34,197,94,.7); }
+.tile.golden.path-head { background: linear-gradient(180deg, #ffd23e, #ff9f1a); border-color: #b57e00; box-shadow: 0 0 0 4px rgba(255,194,31,.55), 0 5px 0 #b57e00, 0 0 30px rgba(255,194,31,.8); }
 .tile.golden { background: linear-gradient(180deg, #ffe873, #ffc21f); border-color: #d99a00; color: #6b4300; animation: goldenPulse 1s ease-in-out infinite; }
 .tile.golden::before { content: ""; position: absolute; inset: -9px; border: 4px solid rgba(255,194,31,.85); border-radius: 20px; animation: goldenRing 1s ease-in-out infinite; pointer-events: none; }
 .tile.golden::after { content: "★"; position: absolute; top: 2px; right: 7px; font-size: 21px; color: #b57e00; text-shadow: 0 1px 0 #fff3c4; }
